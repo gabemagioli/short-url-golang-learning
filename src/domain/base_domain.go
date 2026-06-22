@@ -3,7 +3,7 @@ package domain
 import "time"
 
 type BaseDomain struct {
-	Id        string
+	ID        string
 	CreatedAt time.Time
 	UpdatedAt time.Time
 	DeletedAt *time.Time
