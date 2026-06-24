@@ -1,7 +1,5 @@
 package errors
 
-import "gin-quickstart/src/helpers"
-
 type RegisterOptions string
 
 const (
@@ -10,16 +8,21 @@ const (
 
 type NotFoundError struct {
 	CustomError
+	Register RegisterOptions
 }
 
-func (notFoundError NotFoundError) Error() string {
+func (notFoundError *NotFoundError) Error() string {
 	return notFoundError.Message
 }
 
-func NewNotFoundError(message string) *CustomError {
-	return &CustomError{
+func NewNotFoundError(register RegisterOptions) *NotFoundError {
+	customError := CustomError{
 		Status:  404,
 		Name:    "NotFoundError",
-		Message: helpers.GetDefaultValue(message, "Register not found").(string),
+		Message: "Register not found",
+	}
+	return &NotFoundError{
+		CustomError: customError,
+		Register:    register,
 	}
 }

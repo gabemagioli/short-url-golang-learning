@@ -7,17 +7,21 @@ type Fields struct {
 
 type ValidationError struct {
 	CustomError
+	Fields []Fields
 }
 
 func (e *ValidationError) Error() string {
 	return e.Message
 }
 
-func NewValidationError(fields Fields) error {
-	return &CustomError{
+func NewValidationError(fields []Fields) *ValidationError {
+	customError := CustomError{
 		Message: "Invalid Fields",
 		Name:    "ValidationError",
 		Status:  400,
-		Fields:  fields,
+	}
+	return &ValidationError{
+		CustomError: customError,
+		Fields:      fields,
 	}
 }
