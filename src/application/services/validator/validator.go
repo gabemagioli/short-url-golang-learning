@@ -1,5 +1,5 @@
 package validator
 
-type Validator interface {
-	Validate(input any) any
+type Validator[T any] interface {
+	Validate(input T) (*T, error)
 }

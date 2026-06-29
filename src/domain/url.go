@@ -8,12 +8,12 @@ import (
 
 type Url struct {
 	BaseDomain
-	OriginalUrl string
-	ShortUrl    *string
+	LongUrl  string
+	ShortUrl *string
 }
 
 func (u *Url) SetOriginalUrl(url string) {
-	u.OriginalUrl = url
+	u.LongUrl = url
 }
 
 func (u *Url) SetShortUrl(url *string) {

@@ -4,6 +4,7 @@ type DomainErrorCodes = string
 
 const (
 	URL001 DomainErrorCodes = "URL001"
+	DB001  DomainErrorCodes = "DB001"
 )
 
 type DomainErrorBody struct {
@@ -22,9 +23,13 @@ func (e *DomainError) Error() string {
 
 func NewDomainError(code string) *DomainError {
 	domainErrorCodes := map[string]DomainErrorBody{
-		"URL001": DomainErrorBody{
+		"URL001": {
 			Code:    "URL001",
 			Message: "Unable to generate short URL",
+		},
+		"DB001": {
+			Code:    "DB001",
+			Message: "Unable to register in database",
 		},
 	}
 

@@ -9,8 +9,8 @@ type FindByInput struct {
 }
 
 type UrlRepository interface {
-	Create(params domain.Url) domain.Url
+	Create(params *domain.Url) (*domain.Url, error)
 	Update(params *domain.Url)
 	Delete(params *domain.Url)
-	FindBy(params FindByInput) domain.Url
+	FindBy(params *FindByInput) (*domain.Url, error)
 }
