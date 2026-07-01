@@ -18,7 +18,7 @@ func (db *UrlGormRepository) Create(params *domain.Url) (*domain.Url, error) {
 		ShortUrl: params.ShortUrl,
 	}
 
-	if err := db.db.Create(&url).Error; err != nil {
+	if err := db.db.Create(url).Error; err != nil {
 		return nil, errors.NewDomainError("DB001")
 	}
 
@@ -30,7 +30,17 @@ func (db *UrlGormRepository) Create(params *domain.Url) (*domain.Url, error) {
 
 func (db *UrlGormRepository) FindBy(params *repositories.FindByInput) (*domain.Url, error) {
 	var url domain.Url
-	if err := db.db.Where("short_url = ?", params.ShortUrl).Where("long_url = ?", params.LongUrl).Where("id = ?", params.ID).Find(&url).Error; err != nil {
+	query := db.db
+	if params.ID != "" {
+		query = query.Where("id = ?", params.ID)
+	}
+	if params.LongUrl != "" {
+		query = query.Where("long_url = ?", params.LongUrl)
+	}
+	if params.ShortUrl != "" {
+		query = query.Where("short_url = ?", params.ShortUrl)
+	}
+	if err := query.First(&url).Error; err != nil {
 		return nil, errors.NewNotFoundError("URL")
 	}
 

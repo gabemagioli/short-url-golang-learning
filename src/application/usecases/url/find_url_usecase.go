@@ -3,6 +3,7 @@ package url
 import (
 	"gin-quickstart/src/application/services/repositories"
 	"gin-quickstart/src/application/services/validator"
+	"gin-quickstart/src/domain"
 )
 
 type FindUrlUsecase struct {
@@ -16,6 +17,27 @@ type Input struct {
 	ShortUrl *string `json:"shortUrl"`
 }
 
-func (u *FindUrlUsecase) Execute(params Input) any {
-	return "Not implemented"
+func derefStr(s *string) string {
+	if s == nil {
+		return ""
+	}
+	return *s
+}
+
+func (u *FindUrlUsecase) Execute(params Input) (*domain.Url, error) {
+	validatedInput, err := u.Validator.Validate(params)
+	if err != nil {
+		return nil, err
+	}
+
+	foundUrl, err := u.UrlRepository.FindBy(&repositories.FindByInput{
+		ID:       derefStr(validatedInput.ID),
+		ShortUrl: derefStr(validatedInput.ShortUrl),
+		LongUrl:  derefStr(validatedInput.LongUrl),
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return foundUrl, nil
 }

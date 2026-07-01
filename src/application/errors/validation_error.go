@@ -1,8 +1,8 @@
 package errors
 
 type Fields struct {
-	path   string
-	fields interface{}
+	Path   string
+	Fields any
 }
 
 type ValidationError struct {

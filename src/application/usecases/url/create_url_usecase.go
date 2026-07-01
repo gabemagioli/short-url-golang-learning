@@ -14,7 +14,6 @@ type CreateUrlInput struct {
 type CreateUrlUsecase struct {
 	Validator     validator.Validator[CreateUrlInput]
 	UrlRepository repositories.UrlRepository
-	Url           domain.Url
 }
 
 func (u *CreateUrlUsecase) Execute(params CreateUrlInput) (*domain.Url, error) {
@@ -24,11 +23,18 @@ func (u *CreateUrlUsecase) Execute(params CreateUrlInput) (*domain.Url, error) {
 		return nil, err
 	}
 
-	shortUrl := u.Url.GenerateShortUrl(params.LongUrl)
-	createdUrl, err := u.UrlRepository.Create(&domain.Url{
+	url := domain.Url{}
+	shortUrl, err := url.GenerateShortUrl(params.LongUrl)
+	if err != nil {
+		fmt.Printf("Error generating short URL")
+		return nil, err
+	}
+
+	url = domain.Url{
 		LongUrl:  params.LongUrl,
-		ShortUrl: &shortUrl,
-	})
+		ShortUrl: shortUrl,
+	}
+	createdUrl, err := u.UrlRepository.Create(&url)
 	if err != nil {
 		fmt.Printf("Error Creating URL on database")
 		return nil, err
