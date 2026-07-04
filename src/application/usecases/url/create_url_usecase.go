@@ -16,6 +16,13 @@ type CreateUrlUsecase struct {
 	UrlRepository repositories.UrlRepository
 }
 
+func NewCreateUrlUsecase(v validator.Validator[CreateUrlInput], repo repositories.UrlRepository) *CreateUrlUsecase {
+	return &CreateUrlUsecase{
+		Validator:     v,
+		UrlRepository: repo,
+	}
+}
+
 func (u *CreateUrlUsecase) Execute(params CreateUrlInput) (*domain.Url, error) {
 	_, err := u.Validator.Validate(params)
 	if err != nil {

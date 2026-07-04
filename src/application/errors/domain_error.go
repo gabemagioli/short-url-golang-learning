@@ -1,4 +1,4 @@
-package errors
+package api_errors
 
 type DomainErrorCodes = string
 
@@ -19,6 +19,10 @@ type DomainError struct {
 
 func (e *DomainError) Error() string {
 	return e.Message
+}
+
+func (e *DomainError) Unwrap() error {
+	return &e.CustomError
 }
 
 func NewDomainError(code string) *DomainError {

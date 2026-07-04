@@ -1,14 +1,14 @@
 package url_validator
 
 import (
-	"gin-quickstart/src/application/errors"
+	api_errors "gin-quickstart/src/application/errors"
 	"gin-quickstart/src/application/usecases/url"
 
 	"github.com/go-playground/validator"
 )
 
 type CreateUrlValidator struct {
-	LongUrl string `validate:"required,url"`
+	LongUrl string `validate:"required,url" json:"longUrl"`
 }
 
 func (v *CreateUrlValidator) Validate(params url.CreateUrlInput) (*url.CreateUrlInput, error) {
@@ -19,15 +19,15 @@ func (v *CreateUrlValidator) Validate(params url.CreateUrlInput) (*url.CreateUrl
 	}
 
 	if err := validate.Struct(internal); err != nil {
-		errorFields := make([]errors.Fields, 0)
-		errorFields = append(errorFields, errors.Fields{
+		errorFields := make([]api_errors.Fields, 0)
+		errorFields = append(errorFields, api_errors.Fields{
 			Path: "longUrl",
 			Fields: struct {
 				Path    string
 				Message string
 			}{Path: "longUrl", Message: "Invalid url"},
 		})
-		return nil, errors.NewValidationError(errorFields)
+		return nil, api_errors.NewValidationError(errorFields)
 	}
 
 	return &params, nil

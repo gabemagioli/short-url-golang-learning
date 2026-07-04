@@ -2,7 +2,7 @@ package domain
 
 import (
 	"fmt"
-	"gin-quickstart/src/application/errors"
+	api_errors "gin-quickstart/src/application/errors"
 	"strings"
 	"time"
 )
@@ -28,7 +28,7 @@ func (u *Url) GenerateShortUrl(originalUrl string) (*string, error) {
 	} else if strings.Contains(originalUrl, ".br") {
 		baseUrl = strings.SplitAfter(originalUrl, ".br")[0]
 	} else {
-		return nil, errors.NewValidationError([]errors.Fields{{
+		return nil, api_errors.NewValidationError([]api_errors.Fields{{
 			Path: "originalUrl",
 			Fields: struct {
 				Path    string

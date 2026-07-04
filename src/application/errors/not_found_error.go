@@ -1,4 +1,4 @@
-package errors
+package api_errors
 
 type RegisterOptions string
 
@@ -13,6 +13,10 @@ type NotFoundError struct {
 
 func (notFoundError *NotFoundError) Error() string {
 	return notFoundError.Message
+}
+
+func (notFoundError *NotFoundError) Unwrap() error {
+	return &notFoundError.CustomError
 }
 
 func NewNotFoundError(register RegisterOptions) *NotFoundError {

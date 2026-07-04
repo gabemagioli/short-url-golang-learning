@@ -3,8 +3,9 @@ package main
 import (
 	"gin-quickstart/src/api/routes"
 	db "gin-quickstart/src/infra/orm/gorm"
-	"github.com/joho/godotenv"
 	"log"
+
+	"github.com/joho/godotenv"
 )
 
 func main() {
@@ -12,10 +13,10 @@ func main() {
 		log.Println("No .env file found, using environment variables")
 	}
 
-	db.SetupDatasource()
+	datasource := db.SetupDatasource()
 	defer db.CloseDatasource()
 
-	routes := routes.RegisterRoutes()
+	router := routes.RegisterRoutes(datasource)
 
-	routes.Run()
+	router.Run()
 }

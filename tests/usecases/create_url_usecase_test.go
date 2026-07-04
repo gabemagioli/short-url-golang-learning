@@ -3,7 +3,7 @@ package usecases_test
 import (
 	"testing"
 
-	"gin-quickstart/src/application/errors"
+	api_errors "gin-quickstart/src/application/errors"
 	"gin-quickstart/src/application/usecases/url"
 	"gin-quickstart/src/domain"
 )
@@ -40,7 +40,7 @@ func TestCreateURLUsecase_SuccessCase(t *testing.T) {
 }
 
 func TestCreateUrlUsecase_ShouldReturnErrorWhenCreate(t *testing.T) {
-	expectedReturn := errors.NewDomainError("DB001")
+	expectedReturn := api_errors.NewDomainError("DB001")
 	repo := &mockUrlRepository{
 		result: nil,
 		err:    expectedReturn,

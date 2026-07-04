@@ -17,6 +17,13 @@ type Input struct {
 	ShortUrl *string `json:"shortUrl"`
 }
 
+func NewFindUrlUsecase(v validator.Validator[Input], repo repositories.UrlRepository) *FindUrlUsecase {
+	return &FindUrlUsecase{
+		Validator:     v,
+		UrlRepository: repo,
+	}
+}
+
 func derefStr(s *string) string {
 	if s == nil {
 		return ""

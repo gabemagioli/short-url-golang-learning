@@ -1,4 +1,4 @@
-package errors
+package api_errors
 
 type Fields struct {
 	Path   string
@@ -12,6 +12,10 @@ type ValidationError struct {
 
 func (e *ValidationError) Error() string {
 	return e.Message
+}
+
+func (e *ValidationError) Unwrap() error {
+	return &e.CustomError
 }
 
 func NewValidationError(fields []Fields) *ValidationError {
