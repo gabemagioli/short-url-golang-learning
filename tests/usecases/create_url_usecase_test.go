@@ -3,6 +3,7 @@ package usecases_test
 import (
 	"testing"
 
+	"gin-quickstart/src/application/errors"
 	"gin-quickstart/src/application/usecases/url"
 	"gin-quickstart/src/domain"
 )
@@ -35,5 +36,30 @@ func TestCreateURLUsecase_SuccessCase(t *testing.T) {
 	}
 	if output != expectedUrl {
 		t.Fatalf("expected %+v, got %+v", expectedUrl, output)
+	}
+}
+
+func TestCreateUrlUsecase_ShouldReturnErrorWhenCreate(t *testing.T) {
+	expectedReturn := errors.NewDomainError("DB001")
+	repo := &mockUrlRepository{
+		result: nil,
+		err:    expectedReturn,
+	}
+
+	usecase := url.CreateUrlUsecase{
+		Validator: &mockCreateUrlUsecaseValidator{
+			result: &url.CreateUrlInput{
+				LongUrl: "https://testing.com",
+			},
+		},
+		UrlRepository: repo,
+	}
+
+	output, err := usecase.Execute(url.CreateUrlInput{LongUrl: "https://testing.com"})
+	if output != nil {
+		t.Fatalf("Error testing failure case, expected %+v got %+v", expectedReturn, output)
+	}
+	if err != expectedReturn {
+		t.Fatalf("Error testing failure case, expected %+v got %+v", expectedReturn, err)
 	}
 }
